@@ -16,7 +16,7 @@ description: 把 Markdown 文件渲染成图片长图（PNG）。用 pandoc 转 
 ## 输入
 
 1. **Markdown 文件**：要渲染的 `.md` 文件路径。
-2. **输出路径**（可选）：目标 PNG 路径，默认与输入同名换 `.png` 后缀。
+2. **输出路径**（可选）：用户显式指定时使用该路径；未指定时使用固定目录。
 3. **主题**（可选）：`references/themes/` 下的主题名（默认 `default`）。
 4. **渲染参数**（可选）：宽度（默认 390）、缩放倍数（默认 3）、浏览器 channel（默认 Playwright 自带 chromium）。
 
@@ -24,12 +24,24 @@ description: 把 Markdown 文件渲染成图片长图（PNG）。用 pandoc 转 
 
 渲染好的 PNG 文件（默认同时保留中间 HTML 便于调试，可用 `--no-html` 删除）。返回：**PNG 文件路径** + 字节数。
 
+## 固定目录
+
+用户未指定输出路径时，保存到当前工作目录：
+
+```text
+images/YYYY-MM-DD-<slug>/
+├── image.png
+└── image.html
+```
+
+`slug` 用 Markdown 标题或文件名生成，英文或拼音小写加连字符。目录已存在时追加 `-2`、`-3`。不询问是否保存。
+
 ## 工作流程
 
 1. 确认输入 `.md` 文件存在；不存在则停下并提示用户。
 2. 确认依赖：`pandoc --version` 与 Playwright 浏览器是否就绪；缺失则给出安装命令，不擅自安装。
 3. 确认输出参数（路径 / 主题 / 宽度 / 缩放）；用户未指定则用默认值。
-4. 运行脚本：`python skills/amlei-md2img/scripts/md2img.py <input.md> [-o out.png] [--theme default] [--width N] [--scale N] [--channel msedge]`。
+4. 运行脚本；用户未指定输出时传入固定路径：`python skills/amlei-md2img/scripts/md2img.py <input.md> -o images/YYYY-MM-DD-<slug>/image.png [--theme default] [--width N] [--scale N] [--channel msedge]`。
 5. 渲染完成后返回 PNG 路径；若图片异常（空白/截断），检查中间 HTML 并排查（网络图片未加载、CSS 失效等）。
 
 ## 主题模板
@@ -76,7 +88,7 @@ description: 把 Markdown 文件渲染成图片长图（PNG）。用 pandoc 转 
 ## 规则
 
 1. **不改源文件**：只读取输入 `.md`，不修改其内容。
-2. **不覆盖已有输出**：目标 PNG 已存在时先与用户确认，或改写到新文件名，不静默覆盖。
+2. **不覆盖已有输出**：固定目录已存在时追加 `-2`、`-3`；用户显式给出的路径已存在时改写到新文件名，不静默覆盖。
 3. **中间产物显式可控**：默认保留 `.html` 中间文件便于排查，提供 `--no-html` 在确认无需时清理。
 4. **依赖缺失先提示**：pandoc 或 Playwright 未就绪时给出对应安装命令，不替用户执行系统级安装。
 5. **路径以 cwd 为准**：脚本在当前工作目录下读写相对路径，调用前确认 cwd 正确。
