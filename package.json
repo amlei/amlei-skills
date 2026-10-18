@@ -1,7 +1,7 @@
 {
   "name": "amlei-skills",
-  "version": "0.1.1",
-  "description": "可复用 utility skill 集合（润色 / 信息分析 / 就业市场调研 / Git 工作流 / 故事生成 / md2img / 学术文献检索）",
+  "version": "0.1.2",
+  "description": "可复用 utility skill 集合（信息分析 / 大纲梳理 / 故事生成 / 产业研究 / 视频生产与包装 / 视觉提示词 / 渲染与发布 / Git 工作流）",
   "main": "index.js",
   "scripts": {},
   "keywords": [
@@ -13,18 +13,22 @@
     "git"
   ],
   "files": [
-    "packages/baoyu-chrome-cdp/",
     ".claude-plugin/plugin.json",
-    "skills/amlei-story-generator/",
-    "skills/amlei-git-gh/",
+    "packages/baoyu-chrome-cdp/",
     "skills/amlei-academic-ref-retrieval/",
-    "skills/amlei-info-analyze/",
-    "skills/amlei-md2img/",
     "skills/amlei-csdn-post/",
+    "skills/amlei-git-gh/",
     "skills/amlei-industry-master/",
-    "skills/amlei-web-image-gen/",
+    "skills/amlei-info-analyze/",
     "skills/amlei-info-video/",
-    "skills/amlei-video-publish-kit/"
+    "skills/amlei-md2img/",
+    "skills/amlei-outliner/",
+    "skills/amlei-podcast-outline/",
+    "skills/amlei-story-generator/",
+    "skills/amlei-symbolist/",
+    "skills/amlei-theme-illustrator/",
+    "skills/amlei-video-publish-kit/",
+    "skills/amlei-web-image-gen/"
   ],
   "author": "amlei",
   "license": "MIT",

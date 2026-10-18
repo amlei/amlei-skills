@@ -8,15 +8,20 @@ npm-published Claude Code plugin — **reusable utility skills only**（不放�
 
 | Skill | Path | 用途 |
 |-------|------|------|
-| amlei-info-analyze | `skills/amlei-info-analyze/` | 已收集信息的结构化分析 |
-| amlei-git-gh | `skills/amlei-git-gh/SKILL.md` | Git commit / push / PR 工作流 |
-| amlei-story-generator | `skills/amlei-story-generator/` | 故事 / 长文生成 |
-| amlei-md2img | `skills/amlei-md2img/` | markdown → 图片 |
+| amlei-info-analyze | `skills/amlei-info-analyze/` | 信息素材的结构化分析：事实 / 观点 / 证据 / 矛盾 / 缺口 |
+| amlei-outliner | `skills/amlei-outliner/` | 通用大纲梳理：3-5 个差异化方案，至少一个故事驱动方案 |
 | amlei-academic-ref-retrieval | `skills/amlei-academic-ref-retrieval/` | 学术文献检索（arXiv / CNKI）|
-| amlei-podcast-outline | `skills/amlei-podcast-outline/` | 播客大纲制作（通读全书+联网搜索+分段口播大纲）|
-| amlei-industry-master | `skills/amlei-industry-master/` | 宏观产业研究全闭环（信号触发·定向深挖·源文件交叉验证，含经济杠杆诊断/四流验证/传导图谱）|
-| amlei-web-image-gen | `skills/amlei-web-image-gen/` | 网页版 AI 生图（豆包 doubao，克隆 profile 复用登录态，单会话批量出图）|
-| amlei-video-publish-kit | `skills/amlei-video-publish-kit/` | 长视频投稿三件套：标题 / 简介 / 封面（帧抽取、采样配色、字词对象化封面设计）|
+| amlei-csdn-post | `skills/amlei-csdn-post/` | 本地 Markdown 发布到 CSDN |
+| amlei-git-gh | `skills/amlei-git-gh/` | Git commit / push / PR 工作流 |
+| amlei-industry-master | `skills/amlei-industry-master/` | 产业研究：双轴扫描、源文件交叉验证、经济杠杆诊断 / 四流验证 / 传导图谱 |
+| amlei-info-video | `skills/amlei-info-video/` | 9:16 中文资讯视频：选题、旁白、TTS/ASR、盲字幕、合成与 QC |
+| amlei-md2img | `skills/amlei-md2img/` | markdown → 图片长图 |
+| amlei-podcast-outline | `skills/amlei-podcast-outline/` | 播客口播大纲与 Shownotes |
+| amlei-story-generator | `skills/amlei-story-generator/` | 故事长文写作 |
+| amlei-symbolist | `skills/amlei-symbolist/` | 软件 Logo 提示词设计 |
+| amlei-theme-illustrator | `skills/amlei-theme-illustrator/` | 主题插画提示词设计 |
+| amlei-video-publish-kit | `skills/amlei-video-publish-kit/` | 长视频投稿三件套：标题 / 简介 / 封面 |
+| amlei-web-image-gen | `skills/amlei-web-image-gen/` | 网页版 AI 生图（豆包 doubao） |
 
 ## Versioning
 

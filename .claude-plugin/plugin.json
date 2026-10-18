@@ -1,16 +1,76 @@
 {
   "name": "amlei-skills",
-  "description": "可复用 utility skill 集合（润色 / 信息分析 / 就业市场调研 / Git 工作流 / 故事生成 / md2img / 学术文献检索）",
+  "description": "可复用 utility skill 集合（信息分析 / 大纲梳理 / 故事生成 / 产业研究 / 视频生产与包装 / 视觉提示词 / 渲染与发布 / Git 工作流）",
   "skills": [
+    {
+      "name": "amlei-academic-ref-retrieval",
+      "file-path": "skills/amlei-academic-ref-retrieval/SKILL.md",
+      "description": "学术文献检索——从 arXiv / CNKI / 维普等权威源检索真实文献并输出标准引用"
+    },
+    {
+      "name": "amlei-csdn-post",
+      "file-path": "skills/amlei-csdn-post/SKILL.md",
+      "description": "CSDN 发布——复用已登录浏览器，将本地 Markdown 发布为 CSDN 博客文章"
+    },
+    {
+      "name": "amlei-git-gh",
+      "file-path": "skills/amlei-git-gh/SKILL.md",
+      "description": "Git commit / push / PR 工作流，含提交信息规范与 PR 确认门"
+    },
+    {
+      "name": "amlei-industry-master",
+      "file-path": "skills/amlei-industry-master/SKILL.md",
+      "description": "产业研究——双轴扫描、源文件交叉验证、经济杠杆诊断、四流验证和传导图谱"
+    },
+    {
+      "name": "amlei-info-analyze",
+      "file-path": "skills/amlei-info-analyze/SKILL.md",
+      "description": "信息分析——把素材或信息集合拆解为结构化事实、观点、证据、矛盾和缺口"
+    },
+    {
+      "name": "amlei-info-video",
+      "file-path": "skills/amlei-info-video/SKILL.md",
+      "description": "9:16 中文资讯视频生产——选题、来源核验、旁白、TTS/ASR、盲字幕、素材池、合成与 QC"
+    },
+    {
+      "name": "amlei-md2img",
+      "file-path": "skills/amlei-md2img/SKILL.md",
+      "description": "Markdown 转图片长图——pandoc + Playwright 渲染并整页截图"
+    },
+    {
+      "name": "amlei-outliner",
+      "file-path": "skills/amlei-outliner/SKILL.md",
+      "description": "大纲梳理——生成 3-5 个差异化大纲方案，至少包含一个故事驱动方案"
+    },
+    {
+      "name": "amlei-podcast-outline",
+      "file-path": "skills/amlei-podcast-outline/SKILL.md",
+      "description": "播客口播大纲——把书、灵感或嘉宾对谈转化为可录制分段大纲与 Shownotes"
+    },
     {
       "name": "amlei-story-generator",
       "file-path": "skills/amlei-story-generator/SKILL.md",
-      "description": "故事生成——书/人/事/物/理/案，联网核实后写成引人入胜的长文"
+      "description": "故事长文生成——把书、人、事、物、理、案写成有钩子和共鸣的故事"
+    },
+    {
+      "name": "amlei-symbolist",
+      "file-path": "skills/amlei-symbolist/SKILL.md",
+      "description": "软件 Logo 提示词设计——从产品核心行为推演纯平面矢量图形概念"
+    },
+    {
+      "name": "amlei-theme-illustrator",
+      "file-path": "skills/amlei-theme-illustrator/SKILL.md",
+      "description": "主题插画提示词设计——把内容主题转译为卡通 3D 场景插画"
     },
     {
       "name": "amlei-video-publish-kit",
       "file-path": "skills/amlei-video-publish-kit/SKILL.md",
-      "description": "长视频投稿三件套——标题 / 简介 / 封面，先确认帧和文案，再合成封面"
+      "description": "视频投稿三件套——为已翻译或已成片视频生成标题、简介和封面"
+    },
+    {
+      "name": "amlei-web-image-gen",
+      "file-path": "skills/amlei-web-image-gen/SKILL.md",
+      "description": "网页版 AI 生图——通过豆包网页会话批量生成并下载图片"
     }
   ]
 }
