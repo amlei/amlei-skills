@@ -28,7 +28,7 @@ ASR: qwen-audio-3.1-asr-flash-filetrans
 `init` 会创建并落盘以下结构：
 
 ```text
-<slug>/
+videos/YYYY-MM-DD-<slug>/
   00_project.md
   01_topics/topic_shortlist.md
   01_topics/selected_topic.md
@@ -45,6 +45,8 @@ ASR: qwen-audio-3.1-asr-flash-filetrans
 ```
 
 人类可读的事实、清单、旁白、运行记录、QC 报告都写 `.md`。JSON 只作为下一步流水线的机器状态。
+
+没有用户指定输出根目录时，使用 `videos/YYYY-MM-DD-<slug>/`；目录已存在时追加 `-2`、`-3`。不询问是否保存。
 
 ## 1. 选题与用户确认
 
@@ -114,7 +116,7 @@ ASR: qwen-audio-3.1-asr-flash-filetrans
 SKILL=/Users/amlei/Data/codespaces/projects/amlei-skills/skills/amlei-info-video
 
 python3 "$SKILL/scripts/info_video.py" init \
-  --slug "<slug>" --out "<输出根目录>" --title "<项目标题>"
+  --slug "<slug>" --out "videos/YYYY-MM-DD-<slug>" --title "<项目标题>"
 
 python3 "$SKILL/scripts/info_video.py" narration \
   --project "<项目目录>"
@@ -246,3 +248,11 @@ python3 "$SKILL/scripts/info_video.py" qc \
 - 无拉伸；
 - 1080x1920 正式版和 720p 预览都存在；
 - 封面大字清晰。
+
+## 边界
+
+- 只制作有可靠来源的中文资讯视频。
+- 不虚构剧情，不传播未证实爆料。
+- 不承担通用信息分析或通用大纲规划；只做服务旁白和画面的选题拆解。
+- 不负责投稿标题、简介、封面的最终包装，除非用户在本 Skill 输入中明确提出。
+- 不上传平台。
