@@ -45,6 +45,7 @@ videos/YYYY-MM-DD-<slug>/
 ```
 
 人类可读的事实、清单、旁白、运行记录、QC 报告都写 `.md`。JSON 只作为下一步流水线的机器状态。
+`title_description.md` 是初始化生成的占位文件；只有用户要求在本 Skill 内起草投稿文案时才填写，默认不进入最终投稿包装。
 
 没有用户指定输出根目录时，使用 `videos/YYYY-MM-DD-<slug>/`；目录已存在时追加 `-2`、`-3`。不询问是否保存。
 
@@ -84,6 +85,7 @@ videos/YYYY-MM-DD-<slug>/
 - 中段关键信息或金句；
 - 结尾问题；
 - 明确不采用的无来源内容。
+来源判断和叙事安全约束见 [source_rules.md](references/source_rules.md)。
 
 ## 3. 旁白稿
 
@@ -113,19 +115,19 @@ videos/YYYY-MM-DD-<slug>/
 ## 4. 初始化与模型调用
 
 ```bash
-SKILL=/Users/amlei/Data/codespaces/projects/amlei-skills/skills/amlei-info-video
+SKILL_ROOT="<已安装或当前仓库中的 skills/amlei-info-video>"
 
-python3 "$SKILL/scripts/info_video.py" init \
+python3 "$SKILL_ROOT/scripts/info_video.py" init \
   --slug "<slug>" --out "videos/YYYY-MM-DD-<slug>" --title "<项目标题>"
 
-python3 "$SKILL/scripts/info_video.py" narration \
+python3 "$SKILL_ROOT/scripts/info_video.py" narration \
   --project "<项目目录>"
 ```
 
 TTS 按大段切分，不逐句生成；默认每段上限 420 字：
 
 ```bash
-python3 "$SKILL/scripts/info_video.py" tts \
+python3 "$SKILL_ROOT/scripts/info_video.py" tts \
   --project "<项目目录>" \
   --model qwen-audio-3.1-tts-flash \
   --voice Cherry \
@@ -135,7 +137,7 @@ python3 "$SKILL/scripts/info_video.py" tts \
 ASR 使用线上 filetrans 盲转写；优先直接传入 TTS 返回的音频 URL：
 
 ```bash
-python3 "$SKILL/scripts/info_video.py" asr \
+python3 "$SKILL_ROOT/scripts/info_video.py" asr \
   --project "<项目目录>" \
   --model qwen-audio-3.1-asr-flash-filetrans \
   --language zh
@@ -146,7 +148,7 @@ ASR 只负责文本和时间轴。不要把旁白稿传给 ASR 提示词，也�
 ## 5. 盲字幕
 
 ```bash
-python3 "$SKILL/scripts/info_video.py" cues \
+python3 "$SKILL_ROOT/scripts/info_video.py" cues \
   --project "<项目目录>" \
   --model qwen-audio-3.1-asr-flash-filetrans
 ```
@@ -203,7 +205,7 @@ yt-dlp -f "bv*[height<=1080]+ba/b[height<=1080]" \
 生成场景计划：
 
 ```bash
-python3 "$SKILL/scripts/info_video.py" plan \
+python3 "$SKILL_ROOT/scripts/info_video.py" plan \
   --project "<项目目录>" \
   --pool "<项目目录>/03_materials/visual_pool.json" \
   --cover "<项目目录>/cover.png"
@@ -212,7 +214,7 @@ python3 "$SKILL/scripts/info_video.py" plan \
 ## 7. 合成
 
 ```bash
-python3 "$SKILL/scripts/info_video.py" build \
+python3 "$SKILL_ROOT/scripts/info_video.py" build \
   --project "<项目目录>" \
   --pool "<项目目录>/03_materials/visual_pool.json" \
   --watermark-text "<用户确认的水印文本>"
@@ -223,7 +225,7 @@ python3 "$SKILL/scripts/info_video.py" build \
 音频加速与混流：
 
 ```bash
-python3 "$SKILL/scripts/info_video.py" package \
+python3 "$SKILL_ROOT/scripts/info_video.py" package \
   --project "<项目目录>" \
   --audio "<final_voice.m4a>" \
   --speed 1.06
@@ -232,7 +234,7 @@ python3 "$SKILL/scripts/info_video.py" package \
 ## 8. QC
 
 ```bash
-python3 "$SKILL/scripts/info_video.py" qc \
+python3 "$SKILL_ROOT/scripts/info_video.py" qc \
   --project "<项目目录>" \
   --final "<项目目录>/07_final/成片_1080x1920.mp4"
 ```
@@ -256,3 +258,5 @@ python3 "$SKILL/scripts/info_video.py" qc \
 - 不承担通用信息分析或通用大纲规划；只做服务旁白和画面的选题拆解。
 - 不负责投稿标题、简介、封面的最终包装，除非用户在本 Skill 输入中明确提出。
 - 不上传平台。
+
+低层文件契约和线上模型 API 细节见 [pipeline.md](references/pipeline.md)。FFmpeg 排错或手工检查时读 [ffmpeg_recipes.md](references/ffmpeg_recipes.md)。
