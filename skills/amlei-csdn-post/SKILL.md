@@ -1,4 +1,3 @@
-csdn-post skill 更新
 ---
 name: amlei-csdn-post
 description: 把本地 Markdown 文件发布成 CSDN 博客文章。复用你【已登录的浏览器】驱动 CSDN 网页编辑器（editor.csdn.net/md/），自动在正文开头插入 @[toc] 目录、归类标签/分类专栏、填写摘要、设置可见范围，并完成发布。自适应你用的任一 Chromium 内核浏览器（Chrome/Edge/Brave/Arc/Vivaldi 等）。当用户要把 md 发到 CSDN、上传博客到 CSDN、CSDN 自动发布、发文章到 CSDN、CSDN 发帖、把笔记/文章同步到 CSDN、csdn post/publish 时使用——哪怕用户没明说"CSDN"，只要意图是"把这篇 md 发到中文技术博客平台"就该用它。
@@ -30,6 +29,16 @@ CSDN 没有公开稳定的发文 API，后台接口还有加密签名，逆向�
 2. **元数据来源**（优先级）：命令行参数 > md 的 YAML front matter > 推断。
    - front matter 字段：`title` / `tags`(列表) / `categories`(列表，=分类专栏) / `description`(=摘要) / `image`(封面 URL 或路径) / `toc`(默认 true) / `visibility`。
 3. **模式**：默认真实发布；`--dry-run` 只填不发；`--list-columns` 列出你已有的分类专栏。
+
+## 固定目录
+
+发布核对结果保存到当前工作目录：
+
+```text
+csdn-posts/YYYY-MM-DD-<slug>/publish-report.md
+```
+
+目录已存在时追加 `-2`、`-3`。不询问是否保存。
 
 ## 交付
 
@@ -96,6 +105,7 @@ CSDN 的 Markdown 编辑器支持 `@[toc]` 标记——在正文里单独一行�
 ### 第 6 步：核对与交付
 
 拿到 URL 后：打开看一眼目录、标签、专栏、摘要是否都对；把 URL + 生效的元数据告诉用户。
+把核对结果写入 `csdn-posts/YYYY-MM-DD-<slug>/publish-report.md`，字段包括 URL、标题、标签、专栏、摘要、可见范围和核对结论。
 
 ## 规则
 
