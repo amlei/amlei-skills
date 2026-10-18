@@ -28,7 +28,10 @@
     "skills/amlei-symbolist/",
     "skills/amlei-theme-illustrator/",
     "skills/amlei-video-publish-kit/",
-    "skills/amlei-web-image-gen/"
+    "skills/amlei-web-image-gen/",
+    "!**/node_modules/",
+    "!**/__pycache__/",
+    "!**/*.pyc"
   ],
   "author": "amlei",
   "license": "MIT",
