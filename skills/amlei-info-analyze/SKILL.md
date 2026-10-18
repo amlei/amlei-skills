@@ -23,7 +23,7 @@ description: 深度分析用户提供的素材、链接内容、文稿、报告�
 analysis/YYYY-MM-DD-<slug>/
 ├── sources.md
 ├── source-01.md
-├── source-02.md
+├── source-02.md      # 数量可变：source-01、source-02……
 └── analysis.md
 ```
 
@@ -34,6 +34,7 @@ analysis/YYYY-MM-DD-<slug>/
 - 粘贴文本和抓取到的网页正文保存为 `source-XX.md`。
 - 本地文件不复制，只在 `sources.md` 记录路径。
 - 不询问用户是否保存。
+- `sources.md` 记录：ID、标题、类型、来源 / 路径、日期、可信度、备注。
 
 ## 工作流
 
@@ -46,7 +47,7 @@ analysis/YYYY-MM-DD-<slug>/
 7. 做批判性审视，区分事实、观点、推断和假设。
 8. 评估认知改变、影响对象、短期影响、长期影响、风险和机会。
 9. 列出信息缺口和补查方向。
-10. 按需要核查关键信息，核查方法见 [evidence-and-verification.md](references/evidence-and-verification.md)。
+10. 按 [evidence-and-verification.md](references/evidence-and-verification.md) 判断是否核查、如何核查、如何记录。
 11. 写入 `analysis.md`，返回保存路径和不超过 5 句的摘要。
 
 ## analysis.md 结构

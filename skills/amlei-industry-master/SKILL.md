@@ -22,7 +22,7 @@ description: 从产业新闻、财报摘要、公告或行业信号出发进行�
 industry/YYYY-MM-DD-<slug>/
 ├── sources.md
 ├── source-01.md
-├── source-02.md
+├── source-02.md      # 数量可变：source-01、source-02……
 └── report.md
 ```
 
@@ -34,7 +34,7 @@ industry/YYYY-MM-DD-<slug>/
 2. 做纵向扫描，收集目标公司当期新闻稿、电话会纪要、投资者演示文稿和财报。
 3. 做横向扫描，检查产业链上下游、替代路径和竞对。
 4. 列出必须补充的源文件、理由和获取渠道。
-5. 用户补充源文件后，执行经济杠杆诊断，方法见 [economic-diagnosis.md](references/economic-diagnosis.md)。
+5. 用户补充源文件后执行经济杠杆诊断，方法见 [economic-diagnosis.md](references/economic-diagnosis.md)；无法取得源文件时，输出缺口导向报告，但不确定性问题必须保持待验证。
 6. 执行财务流、物理流、价格流、叙事流交叉验证，方法见 [four-flow-validation.md](references/four-flow-validation.md)。
 7. 绘制传导图谱，方法见 [conduction-map.md](references/conduction-map.md)。
 8. 若发现新信号，回到双轴扫描。

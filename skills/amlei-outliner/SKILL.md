@@ -27,7 +27,8 @@ outlines/YYYY-MM-DD-<slug>/
 ├── outline-a.md
 ├── outline-b.md
 ├── outline-c.md
-└── outline-d.md
+├── outline-d.md
+└── outline-e.md      # 仅第 5 个方案存在时
 ```
 
 规则：
@@ -128,7 +129,7 @@ outlines/YYYY-MM-DD-<slug>/
 
 ## 差异化要求
 
-不同方案至少在 2-3 个维度不同：
+不同方案至少在 2 个维度不同；通常覆盖 2-3 个维度：
 
 | 维度 | 示例 |
 |---|---|
