@@ -27,19 +27,38 @@ description: 通过浏览器自动化调用网页版 AI 生图（平台：豆包
 
 ```text
 images/web/YYYY-MM-DD-<slug>/
+├── 01-<subject>.png
+├── 02-<subject>.png
+└── ...
 ```
 
-文件名按序号和主题生成。目录已存在时追加 `-2`、`-3`。不询问是否保存。用户显式给出输出路径时以用户路径为准。
+命名规则：
+
+- 前缀为两位序号；
+- `<subject>` 用提示词主题生成，英文或拼音小写加连字符；
+- 一个任务只使用一个目录；
+- 目录已存在时追加 `-2`、`-3`；
+- 不生成额外清单文件，最终以脚本打印的 `SAVED` 文件清单为准。
+
+`--job` 映射示例：
+
+```text
+--job "prompts/cover.md=images/web/2026-10-18-product-launch/01-cover.png:16:9"
+--job "prompts/scene.md=images/web/2026-10-18-product-launch/02-scene.png:9:16"
+```
+
+用户显式给出输出路径时以用户路径为准。
 
 ## 命令
 
 ```sh
-cd skills/amlei-web-image-gen/scripts
+# SCRIPTS_DIR 指向已安装或当前仓库中的 skills/amlei-web-image-gen/scripts
+cd "$SCRIPTS_DIR"
 npm install
 npx tsx src/generate.ts \
   --platform doubao \
-  --job "prompts/01-cover.md=out/cover.png" \
-  --job "prompts/02-scene.md=out/02-scene.png:16:9" \
+  --job "prompts/01-cover.md=images/web/YYYY-MM-DD-<slug>/01-cover.png:16:9" \
+  --job "prompts/02-scene.md=images/web/YYYY-MM-DD-<slug>/02-scene.png:9:16" \
   --ratio 16:9 --model "Seedream 5.0 Flash"
 ```
 
@@ -53,15 +72,9 @@ npx tsx src/generate.ts \
 4. 逐张下载完成后脚本打印 `SAVED` 行与最终文件清单；把**文件路径 + 实际分辨率**汇报给用户。
 5. 单张失败（超时/无新图）时：可重跑该张（新开一条只含该 `--job` 的命令，会沿用同一浏览器实例）。
 
-## 浏览器接入（脚本自动处理，用户无需关心）
+## 浏览器接入
 
-Chrome 进程管理基于本仓 `packages/baoyu-chrome-cdp`（Copy 自 JimLiu/baoyu-skills，MIT），
-适配逻辑在 `scripts/src/chrome.ts`：
-
-- Chrome 136+ 在**默认 user-data-dir** 上忽略 `--remote-debugging-port`。脚本会把登录态最小文件集（`Local State`、`Default/Cookies[-journal]`、`Default/Preferences`）用 APFS `cp -c` 克隆到临时 profile，再以该目录启动带 CDP 的 Chrome（含 `--remote-allow-origins=*`）。
-- Cookie 解密密钥在 macOS 钥匙串（按应用不按路径），克隆后的登录态有效。
-- 已有 CDP 实例则直接附着；附着失败（旧实例缺 allow-origins）自动强制重启一次。
-- 结束时脚本只断开 CDP 连接、**不关浏览器**；任务全部结束后用户可直接退出 Chrome 再正常打开即可复原。
+浏览器接入、profile 克隆、CDP 附着、进程恢复和退出行为由脚本自动处理。实现细节和故障排查见 [doubao.md](references/doubao.md)。
 
 ## 平台细节
 
