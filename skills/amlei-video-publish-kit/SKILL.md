@@ -14,7 +14,7 @@ metadata:
 
 ## 固定目录
 
-默认输出到当前工作目录：
+默认输出到当前工作目录。`SKILL_ROOT` 指向已安装或当前仓库中的 `skills/amlei-video-publish-kit`；`slug` 用视频标题生成，英文或拼音小写加连字符。
 
 ```text
 publish-kits/YYYY-MM-DD-<slug>/
@@ -89,7 +89,7 @@ publish-kits/YYYY-MM-DD-<slug>/
 优先从原始无字幕视频抽帧；只有原始视频不可用时才用翻译后视频。
 
 ```bash
-python3 scripts/make_cover.py frames \
+python3 "$SKILL_ROOT/scripts/make_cover.py" frames \
   --video "/path/to/original.mp4" \
   --out-dir "publish-kits/YYYY-MM-DD-<slug>/03_frame_candidates" \
   --contact-sheet
@@ -162,61 +162,16 @@ python3 scripts/make_cover.py frames \
 
 ### 5. 自适应封面设计
 
-封面不是套模板。先分析已选帧，再把每个字、词或短语当作独立视觉对象安排位置。
+已确认封面文字后，读 [cover-design.md](references/cover-design.md)，按该参考完成帧分析、强调色、字体、布局和 design JSON。
 
-先读帧和调性：
-
-```bash
-python3 scripts/make_cover.py palette \
-  --frame "/path/to/selected-frame.jpg" --count 8
-```
-
-记录：
-
-- 人脸 / 眼镜 / 嘴部 / 手势的位置；
-- 左、右、上、下和四角的负空间；
-- 明暗交界、前景/背景分离；
-- 画面主色、暗部、亮部和可用的强调色；
-- 视频调性：AI/科技偏重型无衬线；人物访谈偏清晰粗黑；文化/历史可考虑宋体；新闻冲突可用窄体和更强对比。
-
-然后写 design JSON。每个元素可以是字、词、短语或标点，单独指定位置、字号、颜色、描边、高亮、旋转、字距和透明度：
-
-```json
-{
-  "frame": "/path/to/selected-frame.jpg",
-  "output": "/path/to/cover.jpg",
-  "width": 1920,
-  "height": 1080,
-  "font": "/System/Library/Fonts/Hiragino Sans GB.ttc",
-  "font_index": 2,
-  "background": {"type": "gradient", "direction": "left"},
-  "elements": [
-    {"type": "text", "text": "Anthropic CEO 深访", "x": 105, "y": 365, "size": 54, "color": "#0A0A0A", "highlight": {"color": "#FFD400", "padding": [22, 12]}},
-    {"type": "char", "text": "我", "x": 98, "y": 460, "size": 145, "color": "#FFFFFF", "stroke_color": "#000000", "stroke_width": 7},
-    {"type": "text", "text": "AI 公司", "x": 98, "y": 640, "size": 145, "color": "#0A0A0A", "highlight": {"color": "#FFD400", "padding": [30, 20]}},
-    {"type": "text", "text": "吗？", "x": 625, "y": 640, "size": 145, "color": "#FFFFFF", "stroke_color": "#000000", "stroke_width": 7}
-  ]
-}
-```
-
-渲染：
+渲染使用 skill 内脚本：
 
 ```bash
-python3 scripts/make_cover.py design \
-  --design "/path/to/cover-design.json"
+python3 "$SKILL_ROOT/scripts/make_cover.py" design \
+  --design "publish-kits/YYYY-MM-DD-<slug>/cover-design.json"
 ```
 
-设计规则：
-
-- 文字是灵活对象：可以按字、词或短语拆分，每个对象单独定位；
-- 语义不能断：字距可以变，但词序和阅读顺序必须清楚；
-- 强调色来自画面调性或内容语义，不默认永远是黄色；一张封面只用一个主强调色；
-- 字体最多两族；科技/AI 常用重型无衬线，人物访谈用清晰粗黑，文化/历史可考虑宋体，新闻冲突可用窄体；
-- 位置由负空间决定，不固定左/右/上/下；
-- 高亮块、描边、投影都服务于对比，不能盖住人脸、眼镜、嘴和关键动作；
-- 生成后必须看 1920x1080 和 640x360 两版。
-
-简单 fallback 仍可用 `cover` 子命令；但要交付高质量封面时优先使用 `palette + design`。
+必须交付 1920x1080 原图和 640x360 缩略图检查结果；设计细节、schema、示例和视觉 QC 规则以 reference 为准。
 
 ### 6. 交付前 QC
 
@@ -236,6 +191,8 @@ python3 scripts/make_cover.py design \
 - [ ] 标题、简介、封面指向同一内容；
 - [ ] 简介有来源/版权提示（如适用）；
 - [ ] 输出路径清楚返回给用户。
+
+把两项截图检查结论写入 `publish-kits/YYYY-MM-DD-<slug>/qc.md`，字段包括原尺寸检查、缩略图检查、遮挡判断、误导风险和最终是否通过。
 
 ## 交付格式
 
