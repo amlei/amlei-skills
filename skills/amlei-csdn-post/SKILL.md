@@ -7,16 +7,10 @@ description: 把本地 Markdown 文件发布成 CSDN 博客文章。复用你【
 
 把一个 `.md` 文件发布成 CSDN 博客文章。核心能力：**正文开头自动加目录**、**自动归类标签/专栏/摘要**、**复用你已登录的浏览器 不重新登录**、**自适应任一 Chromium 内核浏览器**、**发布前默认暂停等你确认**。
 
-## 为什么这样做
-
-CSDN 没有公开稳定的发文 API，后台接口还有加密签名，逆向极易失效。最稳的方式是**直接驱动 CSDN 官方网页编辑器**（`https://editor.csdn.net/md/`），并通过 CDP 连接你"已经登录好账号"的浏览器（任一 Chromium 内核），省去重新登录、绕过验证码。本 skill 内置脚本 `scripts/csdn_publish.py` 做这件事。
-
-> 备选：内部 API + cookie 走无头发布，理论可行但脆弱（接口带加密签名、易被风控），仅作高级选项，本文档不展开。
-
 ## 前置条件
 
 1. **浏览器**：任一 Chromium 内核浏览器（Chrome、Edge、Brave、Arc、Vivaldi 等），并在其中**正常登录 CSDN**。脚本会自动探测用的是哪个。
-2. **Python 依赖**：`pip install playwright pyperclip`（仓库自带 `.venv`，可用 `.venv/bin/python`；复用已有浏览器，无需 `playwright install`）。
+2. **Python 依赖**：Python 3.9+，并已安装 `playwright` 和 `pyperclip`；复用已有浏览器，无需 `playwright install`。
 3. **开启浏览器调试（无需拷贝 profile）**：Chrome/Edge 136+ 出于安全禁止在默认 profile 上用 `--remote-debugging-port` 命令行参数，所以不能靠"复制/副本 profile"的老办法。正解是在浏览器里开「远程调试」开关：
    - 打开 `<浏览器>://inspect/#remote-debugging`（如 `edge://inspect`、`chrome://inspect`、`brave://inspect`），勾选 **「Allow remote debugging for this browser instance」**。
    - 脚本会自动探测各浏览器（Chrome/Edge/Brave/Arc/Vivaldi 等）的 `DevToolsActivePort`、读出 WS 端点直连——绕过被屏蔽的 HTTP `/json/version`，复用你现成的 CSDN 登录态，**无需拷贝 profile、无需重登**。
@@ -38,7 +32,7 @@ CSDN 没有公开稳定的发文 API，后台接口还有加密签名，逆向�
 csdn-posts/YYYY-MM-DD-<slug>/publish-report.md
 ```
 
-目录已存在时追加 `-2`、`-3`。不询问是否保存。
+`slug` 用文章标题生成，英文或拼音小写加连字符。目录已存在时追加 `-2`、`-3`。不询问是否保存。
 
 ## 交付
 
@@ -89,8 +83,9 @@ CSDN 的 Markdown 编辑器支持 `@[toc]` 标记——在正文里单独一行�
 脚本完整流程：打开编辑器 → 导入 md（文件名即标题）→ 点「发布文章」打开发布弹窗 → 在弹窗内填标签/摘要/分类专栏/可见范围 → 再点弹窗内的「发布文章」按钮正式发布。
 
 ```bash
-# 用仓库 .venv（也可换系统 python，需已装 playwright + pyperclip）
-.venv/bin/python skills/amlei-csdn-post/scripts/csdn_publish.py <文章.md> \
+# PYTHON_BIN 指向已安装 playwright + pyperclip 的 Python。
+# SKILL_ROOT 指向已安装或当前仓库中的 skills/amlei-csdn-post。
+"$PYTHON_BIN" "$SKILL_ROOT/scripts/csdn_publish.py" <文章.md> \
   --tag <标签> --tag <标签> \
   --column "<已有专栏名>" \
   --summary "一句话摘要" \
