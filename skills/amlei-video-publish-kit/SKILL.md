@@ -12,14 +12,30 @@ metadata:
 
 把一个已翻译或已成片的视频，包装成可投稿的 **标题 + 简介 + 封面**。默认平台是 B 站长视频；用户指定 YouTube、西瓜、视频号时按其限制调整。
 
+## 固定目录
+
+默认输出到当前工作目录：
+
+```text
+publish-kits/YYYY-MM-DD-<slug>/
+├── 01_content_brief.md
+├── 02_title_description.md
+├── 03_frame_candidates/
+├── cover-design.json
+├── cover.jpg
+└── qc.md
+```
+
+目录已存在时追加 `-2`、`-3`。不询问是否保存。
+
 ## 硬性规则
-·
+
 1. **不翻译、不转写、不剪辑、不上传。** 输入必须是已有视频、字幕、转写稿或项目元数据。
 2. **事实只来自材料。** 标题和简介不得发明视频中没有的观点、数据、冲突或结论。
 3. **三次确认门：**
    - 封面帧候选确认；
-   - 标题和简介确认；·
-   - 封面文字确认。·
+   - 标题和简介确认；
+   - 封面文字确认。
    用户明确说“直接做”“不用确认”时可跳过对应门。
 4. **封面字不是标题。** 主文字通常 4–10 个汉字；最多一行小字补充语境。不在封面上塞完整标题。
 5. **主体优先，4:3 只做参考。** 如果平台可能裁成 4:3，先检查文字是否会被裁掉；但绝不能为了塞进 4:3 而把字压到人脸、眼镜、嘴部或关键动作上。冲突时换帧、移动文字或放弃 4:3 硬约束。
@@ -44,7 +60,7 @@ metadata:
 
 ### 1. 建立内容简报
 
-读可用材料，写 `<视频目录>/publish/01_content_brief.md`：
+读可用材料，写 `publish-kits/YYYY-MM-DD-<slug>/01_content_brief.md`：
 
 ```markdown
 # 内容简报
@@ -75,7 +91,7 @@ metadata:
 ```bash
 python3 scripts/make_cover.py frames \
   --video "/path/to/original.mp4" \
-  --out-dir "/path/to/video/publish/03_frame_candidates" \
+  --out-dir "publish-kits/YYYY-MM-DD-<slug>/03_frame_candidates" \
   --contact-sheet
 ```
 
@@ -85,7 +101,7 @@ python3 scripts/make_cover.py frames \
 
 ### 3. 写标题和简介
 
-写 `<视频目录>/publish/02_title_description.md`，必须给出候选，而不是只给一个终稿。
+写 `publish-kits/YYYY-MM-DD-<slug>/02_title_description.md`，必须给出候选，而不是只给一个终稿。
 
 #### 标题
 
