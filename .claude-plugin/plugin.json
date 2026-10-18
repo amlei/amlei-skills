@@ -6,6 +6,11 @@
       "name": "amlei-story-generator",
       "file-path": "skills/amlei-story-generator/SKILL.md",
       "description": "故事生成——书/人/事/物/理/案，联网核实后写成引人入胜的长文"
+    },
+    {
+      "name": "amlei-video-publish-kit",
+      "file-path": "skills/amlei-video-publish-kit/SKILL.md",
+      "description": "长视频投稿三件套——标题 / 简介 / 封面，先确认帧和文案，再合成封面"
     }
   ]
 }

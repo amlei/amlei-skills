@@ -21,6 +21,7 @@
 | [amlei-story-generator](skills/amlei-story-generator/SKILL.md) | 故事生成——联网核实素材，把任意主题（书 / 人 / 事 / 物 / 理 / 案）写成引人入胜的长文 |
 | [amlei-podcast-outline](skills/amlei-podcast-outline/SKILL.md) | 播客大纲制作——把书 / 灵感想法 / 嘉宾对谈变成可直接照着录制的分段口播大纲 |
 | [amlei-csdn-post](skills/amlei-csdn-post/SKILL.md) | CSDN 发布——复用已登录浏览器，把本地 Markdown 一键发布成 CSDN 博客文章（自动目录 / 标签 / 摘要 / 可见范围） |
+| [amlei-video-publish-kit](skills/amlei-video-publish-kit/SKILL.md) | 视频发布三件套——为长视频提炼标题 / 简介 / 封面；封面支持负空间分析、采样配色和字词对象化排版 |
 
 ### 研究分析
 
