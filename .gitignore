@@ -1,7 +1,8 @@
 .DS_Store
 idea/
 resume/
-docs/
+docs/*
+!docs/release-versioning.md
 
 test/
 

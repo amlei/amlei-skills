@@ -18,6 +18,10 @@ npm-published Claude Code plugin — **reusable utility skills only**（不放�
 | amlei-web-image-gen | `skills/amlei-web-image-gen/` | 网页版 AI 生图（豆包 doubao，克隆 profile 复用登录态，单会话批量出图）|
 | amlei-video-publish-kit | `skills/amlei-video-publish-kit/` | 长视频投稿三件套：标题 / 简介 / 封面（帧抽取、采样配色、字词对象化封面设计）|
 
+## Versioning
+
+`package.json` `version` 的变动只由用户明确指令驱动，与代码改动量无关。完整规则（何时不动 / 何时 patch +1 / 何时 minor +1 / 版本号回退约束）见 [docs/release-versioning.md](docs/release-versioning.md)。
+
 ## Publishing
 
 ```sh
