@@ -40,8 +40,8 @@ images/YYYY-MM-DD-<slug>/
 
 1. 确认输入 `.md` 文件存在；不存在则停下并提示用户。
 2. 确认依赖：`pandoc --version` 与 Playwright 浏览器是否就绪；缺失则给出安装命令，不擅自安装。
-3. 确认输出参数（路径 / 主题 / 宽度 / 缩放）；用户未指定则用默认值。
-4. 运行脚本；用户未指定输出时传入固定路径：`python skills/amlei-md2img/scripts/md2img.py <input.md> -o images/YYYY-MM-DD-<slug>/image.png [--theme default] [--width N] [--scale N] [--channel msedge]`。
+3. 确定最终参数（路径 / 主题 / 宽度 / 缩放）；用户未指定则用默认值。
+4. 运行脚本；用户未指定输出时传入固定路径。`SKILL_ROOT` 指向已安装或当前仓库中的 `skills/amlei-md2img`：`python "$SKILL_ROOT/scripts/md2img.py" <input.md> -o images/YYYY-MM-DD-<slug>/image.png [--theme default] [--width N] [--scale N] [--channel msedge]`。`--channel` 是可选示例，缺省使用 Playwright 自带 Chromium。
 5. 渲染完成后返回 PNG 路径；若图片异常（空白/截断），检查中间 HTML 并排查（网络图片未加载、CSS 失效等）。
 
 ## 主题模板
