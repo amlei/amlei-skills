@@ -33,9 +33,10 @@ podcasts/YYYY-MM-DD-<slug>/
 3. 按来源类型收集或整理必要素材。
 4. 提炼单集主线。
 5. 设计开场钩子、模块顺序、收尾和呼应点。
-6. 写分段口播大纲到 `outline.md`。
-7. 写 `shownotes.md`。
-8. 按验收清单检查后交付路径。
+6. 需要展开方法时读取 [podcast-outline-methods.md](references/podcast-outline-methods.md)。
+7. 写分段口播大纲到 `outline.md`。
+8. 写 `shownotes.md`。
+9. 按验收清单检查后交付路径。
 
 ## 三种来源
 
@@ -167,7 +168,4 @@ podcasts/YYYY-MM-DD-<slug>/
 
 ## 参考
 
-- [听众喜爱的播客具备什么特质](references/听众喜爱的播客具备什么特质.md)
-- [一档好播客的基础：清晰的节目定位](references/一档好播客的基础-清晰的节目定位.md)
-- [如何写好节目标题与单集介绍](references/如何写好节目标题与单集介绍.md)
-- [聊天过程中如何尽量还原设想的效果](references/聊天过程中如何尽量还原设想的效果.md)
+- [podcast-outline-methods.md](references/podcast-outline-methods.md) — 单集定位、主线、开场、模块、对谈、收尾、Shownotes 方法
