@@ -1,0 +1,8 @@
+interface:
+  display_name: "资讯视频"
+  short_description: "制作有来源的 9:16 中文资讯视频"
+  brand_color: "#2563EB"
+  default_prompt: "Use $amlei-info-video to collect sourced information topics and produce a 9:16 Chinese info video."
+
+policy:
+  allow_implicit_invocation: true

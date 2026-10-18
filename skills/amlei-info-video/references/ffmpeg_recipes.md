@@ -1,6 +1,6 @@
-# FFmpeg recipes
+# FFmpeg 配方
 
-## Probe
+## 探测媒体
 
 ```bash
 ffprobe -v error -show_entries \
@@ -8,7 +8,7 @@ ffprobe -v error -show_entries \
   -of json final.mp4
 ```
 
-## Fit 16:9 source into 9:16 with frosted background
+## 把 16:9 素材适配到 9:16，并使用毛玻璃背景
 
 ```text
 [0:v]crop=1138:640:400:100,split=2[bgsrc][fgsrc];
@@ -22,15 +22,15 @@ tpad=stop_mode=clone:stop_duration=10[fgfinal];
 [bgfinal][fgfinal]overlay=(W-w)/2:(H-h)/2,fps=30,setsar=1[v]
 ```
 
-`aa=0.7` means the background is 70% opaque / 30% transparent.
+`aa=0.7` 表示背景 70% 不透明，也就是 30% 透明。
 
-## Direct-cut concat
+## 硬切拼接
 
 ```bash
 ffmpeg -f concat -safe 0 -i concat.txt -c copy visual.mp4
 ```
 
-## Package with narration
+## 与旁白合成
 
 ```bash
 ffmpeg -i visual.mp4 -i voice.m4a \
@@ -39,10 +39,18 @@ ffmpeg -i visual.mp4 -i voice.m4a \
   -shortest final.mp4
 ```
 
-## QC contact sheet
+## QC 抽帧
 
 ```bash
 ffmpeg -i final.mp4 \
   -vf "fps=1/10,scale=240:427,tile=5x6" \
   -frames:v 1 contact.jpg
+```
+
+## 黑场检测
+
+```bash
+ffmpeg -i final.mp4 \
+  -vf "blackdetect=d=0.08:pix_th=0.08" \
+  -an -f null - 2>&1 | grep blackdetect
 ```
