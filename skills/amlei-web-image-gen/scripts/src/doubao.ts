@@ -2,7 +2,7 @@
  * 豆包（doubao.com）图像生成适配器。
  *
  * 会话模型：一次任务里的所有出图都发生在同一个对话里——
- * 进入 chat 页后不再新建对话，逐条发送提示词，靠「已见图片 URL 基线」识别每次的新图。
+ * 进入 chat 页后不再新建对话，逐条发送提示词，靠「已见生成图 ID 基线」识别每次的新图。
  *
  * DOM 要点（2026-09 实测，DOM 变了先改这里）：
  * - 登录态：侧栏有文案为「用户*」的 button；未登录会出现登录引导。
@@ -11,18 +11,26 @@
  * - 比例：button「比例」→ 自动/9:16/2:3/3:4/1:1/4:3/3:2/16:9（无 2.35:1）。
  *   选择后必须按 Escape 关闭菜单，否则浮层会挡住输入框的点击。
  * - 输入框：div.tiptap.ProseMirror[contenteditable=true]，用 keyboard.insert_text 写入（保换行），Enter 发送。
- * - 结果图：<img>，真实图为 http(s) 的 byteimg CDN 地址；
- *   过滤 src 以 http 开头、排除 avatar/icon、naturalWidth>=200。
- *   新图先加载 384x215 缩略图，再换成 2720x1520 原图——必须等宽度稳定（>=1500 且连续两次轮询不变）再下载。
- * - 忙碌判定：body 文本包含「生成中/正在生成」。
+ * - 结果图：只认最后一个 `[data-testid="message_image_content"]` 容器。
+ *   正文里的 `[data-testid="mdbox_image"]` 和侧栏缩略图不是下载结果。
+ *   同一张图先以缩略图加载，再换成 2048px 左右原图；按 `/rc_gen_image/<id>`
+ *   归并尺寸变体，只下载最高分辨率版本。
+ * - 忙碌判定：检查最后一个结果容器所在消息块内的状态文案。
  */
 import fs from "node:fs";
 import path from "node:path";
 import type { BrowserContext, Page } from "playwright-core";
+import {
+  generatedImageKey,
+  pickBestResultImages,
+  type ImageCandidate,
+} from "./image-selection.js";
 import type { GenJob, GenResult, Platform } from "./types.js";
 
 const CHAT_URL = "https://www.doubao.com/chat/";
 const FREE_MODEL = "Seedream 5.0 Flash";
+const RESULT_IMAGE_CONTENT = '[data-testid="message_image_content"]';
+const HIGH_RES_MIN_WIDTH = 1500;
 
 function stripFrontmatter(text: string): string {
   if (text.startsWith("---")) {
@@ -32,23 +40,38 @@ function stripFrontmatter(text: string): string {
   return text.trim();
 }
 
-async function chatImages(page: Page): Promise<Array<{ src: string; w: number; h: number }>> {
-  return page.evaluate(() => {
-    const out: Array<{ src: string; w: number; h: number }> = [];
-    document.querySelectorAll("img").forEach((im) => {
+async function latestResultImages(page: Page): Promise<ImageCandidate[]> {
+  return page.evaluate((selector) => {
+    const containers = document.querySelectorAll(selector);
+    const container = containers.item(containers.length - 1);
+    if (!container) return [];
+
+    const out: Array<{ src: string; w: number; h: number; order: number }> = [];
+    container.querySelectorAll("img").forEach((im, order) => {
       const src = (im as HTMLImageElement).currentSrc || im.getAttribute("src") || "";
       if (!src.startsWith("http")) return;
-      if (src.includes("avatar") || src.includes("icon")) return;
-      const r = im.getBoundingClientRect();
-      if ((im as HTMLImageElement).naturalWidth >= 200 && r.width > 60)
-        out.push({ src, w: (im as HTMLImageElement).naturalWidth, h: (im as HTMLImageElement).naturalHeight });
+      if ((im as HTMLImageElement).naturalWidth >= 200)
+        out.push({
+          src,
+          w: (im as HTMLImageElement).naturalWidth,
+          h: (im as HTMLImageElement).naturalHeight,
+          order,
+        });
     });
     return out;
-  });
+  }, RESULT_IMAGE_CONTENT);
 }
 
 async function isBusy(page: Page): Promise<boolean> {
-  const text = await page.evaluate(() => document.body.innerText).catch(() => "");
+  const text = await page
+    .evaluate((selector) => {
+      const containers = document.querySelectorAll(selector);
+      const container = containers.item(containers.length - 1);
+      if (container?.getAttribute("data-finished") === "true") return "";
+      const message = container?.closest('[data-testid="message_content"]');
+      return (message?.textContent || container?.textContent || "").trim();
+    }, RESULT_IMAGE_CONTENT)
+    .catch(() => "");
   return text.includes("生成中") || text.includes("正在生成") || text.includes("生成图片中");
 }
 
@@ -155,6 +178,10 @@ export function createDoubao(ctx: BrowserContext): Platform {
       if (job.ratio) await platform.setRatio(job.ratio);
       const prompt = stripFrontmatter(fs.readFileSync(job.promptFile, "utf8"));
 
+      // Capture the current result container before sending. Older messages that
+      // become visible during rendering must never be treated as this result.
+      for (const image of await latestResultImages(page)) seen.add(generatedImageKey(image.src));
+
       const composer = page.locator("div.tiptap.ProseMirror[contenteditable=true]").first();
       await composer.click();
       await page.waitForTimeout(400);
@@ -165,33 +192,46 @@ export function createDoubao(ctx: BrowserContext): Platform {
       await quotaCheck(page);
 
       const deadline = Date.now() + timeoutMs;
-      let news: Array<{ src: string; w: number; h: number }> = [];
-      let hiStable = 0;
-      let lastW = 0;
+      let news: ImageCandidate[] = [];
+      let stable = 0;
+      let lastSignature = "";
+      let timedOut = false;
       while (Date.now() < deadline) {
-        news = (await chatImages(page)).filter((i) => !seen.has(i.src));
+        news = pickBestResultImages(await latestResultImages(page)).filter(
+          (image) => !seen.has(generatedImageKey(image.src)),
+        );
         if (news.length > 0) {
-          // 多张图时必须全部升到高清原图（取最小宽度）且连续两次轮询不变
-          const w = Math.min(...news.map((i) => i.w));
-          if (w >= 1500 && w === lastW) {
-            hiStable++;
-            if (hiStable >= 2 && !(await isBusy(page))) break;
-          } else if (!news.length || hiStable === 0) {
-            await quotaCheck(page);
-          } else {
-            hiStable = 0;
-          }
-          lastW = w;
+          const signature = news
+            .map((image) => `${generatedImageKey(image.src)}:${image.w}x${image.h}`)
+            .join("|");
+          const allHighRes = news.every((image) => image.w >= HIGH_RES_MIN_WIDTH);
+          stable = allHighRes && signature === lastSignature ? stable + 1 : 0;
+          if (stable >= 2 && !(await isBusy(page))) break;
+          lastSignature = signature;
         }
+        await quotaCheck(page);
         await page.waitForTimeout(3000);
       }
-      if (news.length === 0)
-        throw new Error(`出图超时（${timeoutMs}ms）：${job.outFile}。可重试或检查会话页。`);
-      for (const n of news) seen.add(n.src);
-      const sorted = [...news].sort((a, b) => b.w * b.h - a.w * a.h);
+      if (Date.now() >= deadline) timedOut = true;
+
+      // Only original-resolution images are downloadable results. If the page
+      // finished but a stale status kept us polling, preserve usable output.
+      const usable = news.filter((image) => image.w >= HIGH_RES_MIN_WIDTH);
+      if (usable.length === 0) {
+        const dimensions = news.map((image) => `${image.w}x${image.h}`).join(", ") || "无候选图";
+        throw new Error(
+          `出图超时（${timeoutMs}ms）：${job.outFile}。未发现宽度 >= ${HIGH_RES_MIN_WIDTH} 的原图，候选：${dimensions}`,
+        );
+      }
+      if (timedOut) {
+        console.log(`    WARN ${path.basename(job.outFile)} 等待原图超时，已保存可用高清结果`);
+      }
+      for (const image of await latestResultImages(page)) seen.add(generatedImageKey(image.src));
+
       const results = await Promise.all(
-        sorted.map(async (n, i) => {
+        usable.map(async (n, i) => {
           const resp = await ctx.request.get(n.src, { timeout: 60_000 });
+          if (!resp.ok()) throw new Error(`下载失败 HTTP ${resp.status()}：${n.src}`);
           const buf = await resp.body();
           const ct = resp.headers()["content-type"] ?? "";
           const ext = ct.includes("jpeg") || ct.includes("jpg") ? ".jpg" : ct.includes("webp") ? ".webp" : ".png";
