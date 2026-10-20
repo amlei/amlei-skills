@@ -43,6 +43,11 @@
       "description": "大纲梳理——生成 3-5 个差异化大纲方案，至少包含一个故事驱动方案"
     },
     {
+      "name": "amlei-podcast-edit",
+      "file-path": "skills/amlei-podcast-edit/SKILL.md",
+      "description": "播客精剪——BaoCut 转写分析、重录口癖清理、停顿节奏、配乐闪避与音频母带"
+    },
+    {
       "name": "amlei-podcast-outline",
       "file-path": "skills/amlei-podcast-outline/SKILL.md",
       "description": "播客口播大纲——把书、灵感或嘉宾对谈转化为可录制分段大纲与 Shownotes"

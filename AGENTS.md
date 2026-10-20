@@ -16,6 +16,7 @@ npm-published Claude Code plugin — **reusable utility skills only**（不放�
 | amlei-industry-master | `skills/amlei-industry-master/` | 产业研究：双轴扫描、源文件交叉验证、经济杠杆诊断 / 四流验证 / 传导图谱 |
 | amlei-info-video | `skills/amlei-info-video/` | 9:16 中文资讯视频：选题、旁白、TTS/ASR、盲字幕、合成与 QC |
 | amlei-md2img | `skills/amlei-md2img/` | markdown → 图片长图 |
+| amlei-podcast-edit | `skills/amlei-podcast-edit/` | 播客精剪：BaoCut 转写分析、重录口癖清理、停顿节奏、配乐闪避与音频母带 |
 | amlei-podcast-outline | `skills/amlei-podcast-outline/` | 播客口播大纲与 Shownotes |
 | amlei-story-generator | `skills/amlei-story-generator/` | 故事长文写作 |
 | amlei-symbolist | `skills/amlei-symbolist/` | 软件 Logo 提示词设计 |

@@ -1,0 +1,5 @@
+interface:
+  display_name: "播客剪辑"
+  short_description: "用 BaoCut 完成播客口播分析、剪口、配乐与母带"
+  brand_color: "#D97706"
+  default_prompt: "Use $amlei-podcast-edit to analyze, edit, score and master a podcast while preserving natural speech and reversible cut provenance."
