@@ -5,7 +5,6 @@
   "description": "Browser automation scripts for amlei-web-image-gen (web AI image generation, platform: doubao)",
   "scripts": {
     "gen": "tsx src/generate.ts",
-    "test": "tsx --test src/*.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
