@@ -45,6 +45,7 @@
 | Skill | Description |
 |-------|-------------|
 | [amlei-git-gh](skills/amlei-git-gh/SKILL.md) | Git commit / push / PR 工作流（gh CLI），含提交信息规范与 PR 确认门 |
+| [amlei-agents-authoring](skills/amlei-agents-authoring/SKILL.md) | AGENTS / SKILL 哲学式写法——把清单式规则提炼成可迁移的判断原则：区分价值与事实、判断句 + 边界 + 否定式、先给对照方案再写入 |
 
 ## Install
 

@@ -17,6 +17,7 @@ npm-published Claude Code plugin — **reusable utility skills only**（不放�
 | amlei-industry-master | `skills/amlei-industry-master/` | 宏观产业研究全闭环（信号触发·定向深挖·源文件交叉验证，含经济杠杆诊断/四流验证/传导图谱）|
 | amlei-web-image-gen | `skills/amlei-web-image-gen/` | 网页版 AI 生图（豆包 doubao，克隆 profile 复用登录态，单会话批量出图）|
 | amlei-video-publish-kit | `skills/amlei-video-publish-kit/` | 长视频投稿三件套：标题 / 简介 / 封面（帧抽取、采样配色、字词对象化封面设计）|
+| amlei-agents-authoring | `skills/amlei-agents-authoring/` | AGENTS / SKILL 哲学式写法：清单式规则 → 可迁移判断原则（价值 vs 事实、判断句 + 边界 + 否定式）|
 
 ## Publishing
 
